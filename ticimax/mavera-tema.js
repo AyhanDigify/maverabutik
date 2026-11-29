@@ -1,0 +1,124 @@
+window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/f587d766-742a-4fcd-83fb-568f740bc3d2.jpg", "kat-yeni-mobil": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/7e219dd4-96e8-43d2-8309-4228f91ce70b.jpg", "kat-elbise": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/5bf39a84-badd-4ebc-ae78-d6f250725ddc.jpg", "kat-elbise-mobil": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/f673c0f9-ade6-462c-a9a9-276be78dd605.jpg", "kat-takim": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/c59d2ff4-285e-47a2-a061-638f690cc7d9.jpg", "kat-takim-mobil": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/82e3cca0-0fda-4f28-9c6e-295a1407be27.jpg", "kat-ust": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/197f7043-03ae-47af-b085-f1887e9486b0.jpg", "kat-ust-mobil": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/1d8ed171-89e7-4ccb-ac1d-2b9b0ae37c07.jpg", "kat-alt": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/a6b70429-a31c-44af-8b6c-da7a4fefff0a.jpg", "kat-alt-mobil": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/c9d12b5a-e686-4e4e-b10b-2d937ff2e4e4.jpg", "kat-dis": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/35a11837-5f9c-4b6b-8cd7-1be0366eece8.jpg", "kat-dis-mobil": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/c95b1fb0-2b96-4876-8aac-8ea83840ddab.jpg", "kat-ithal": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/a3a0a0e6-2684-48a3-bcaf-64224339d053.jpg", "kat-ithal-mobil": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/b739db61-95fb-4c19-8478-5c09a6256bbd.jpg", "kat-indirim": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/8de4babf-6a7d-4214-a55b-009a9fff5ae3.jpg", "kat-indirim-mobil": "https://static.ticimax.cloud/77451/uploads/sayfatasarim/sayfa3/7cb7594c-749f-42f0-b866-f6d75cb4ba14.jpg"};
+/* ===== MAVERA YENİ TASARIM — genel tema eki (Script Yönetimi > Tüm Sayfalar) =====
+   Demo: ayhandigify.github.io/maverabutik  |  29 Kas 2026
+   ÖNİZLEME: window.MV_CANLI false iken yalnızca localStorage 'mvTema'='1' olan tarayıcıda çalışır. */
+(function () {
+  var CANLI = window.MV_CANLI === true;
+  try { if (!CANLI && localStorage.getItem('mvTema') !== '1') return; } catch (e) { if (!CANLI) return; }
+
+  var IMG = window.MV_IMG || {};
+  var BORDO = '#6B1E2C';
+
+  /* ---------- 1) FONT + GENEL CSS ---------- */
+  var l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap';
+  document.head.appendChild(l);
+
+  var css = ''
+    + 'body,body *:not(i):not([class*="icon"]):not(.fa){font-family:Roboto,Arial,sans-serif}'
+    + 'body{background:#fff}'
+    /* menü */
+    + '#wide-nav a,.navUl>li>a,.menuItem>a{white-space:nowrap;text-transform:uppercase;font-size:13px!important;font-weight:500!important;letter-spacing:.06em}'
+    /* ürün kartı */
+    + '.productItem .productName,.productItem .productName a{font-size:13px!important;font-weight:400!important;color:#151212!important;line-height:1.35}'
+    + '.productItem .discountPrice,.productItem .discountPrice span{font-weight:700!important;color:#151212!important}'
+    + '.productItem .regularPrice{color:#8a8a8a!important}'
+    + '.productItem{position:relative}'
+    + '.mvRozet{position:absolute;left:8px;top:8px;z-index:3;width:58px;height:58px;border-radius:50%;background:' + BORDO + ';color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-weight:700;letter-spacing:.06em;line-height:1.1;text-align:center;pointer-events:none}'
+    + '.mvRozet b{font-size:13px;font-weight:900}'
+    /* sepete ekle butonu */
+    + '.productItem .btnAddToCart,.productItem .addToCart{border:1px solid ' + BORDO + '!important;color:' + BORDO + '!important;background:#fff!important;border-radius:0!important;letter-spacing:.1em}'
+    + '.productItem .btnAddToCart:hover,.productItem .addToCart:hover{background:' + BORDO + '!important;color:#fff!important}'
+    /* kategori bannerı */
+    + '.mvKatBanner{margin:0 0 20px}.mvKatBanner img{width:100%;display:block}'
+    /* ürün detay kutuları */
+    + '.mvBilgi{margin:16px 0;font-family:Roboto,Arial,sans-serif}'
+    + '.mvKutular{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}'
+    + '.mvKutular div{border:1px dashed ' + BORDO + ';padding:12px;text-align:center;font-size:11px;letter-spacing:.08em;color:#333}'
+    + '.mvKutular b{display:block;font-size:15px;color:' + BORDO + ';letter-spacing:.04em}'
+    + '.mvSatir{font-size:12px;color:#444;margin:8px 0}'
+    + '.mvIade{border-left:3px solid ' + BORDO + ';background:#faf6f4;padding:12px 14px;font-size:13px;line-height:1.5;color:#222}'
+    + '.mvIade b{color:' + BORDO + '}'
+    + '.mvAyniGun{display:flex;gap:14px;align-items:center;background:#151212;color:#fff;padding:14px 16px;margin-top:10px}'
+    + '.mvAyniGun strong{font-size:22px;font-weight:900;line-height:1;letter-spacing:.02em}'
+    + '.mvAyniGun span{font-size:12px;line-height:1.45;opacity:.92}'
+    + '.mvWa{display:block;text-align:center;border:1px solid #d9d9d9;padding:11px;font-size:13px;color:#151212!important;margin-top:10px;text-decoration:none!important}'
+    + '.mvWa:hover{border-color:#25D366}';
+  var st = document.createElement('style');
+  st.id = 'mvTemaCss';
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  var yol = location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  var ara = (location.search || '').toLowerCase();
+  var ITHAL = /i̇thal|ithal/i;
+
+  /* ---------- 2) İTHAL ROZETİ (ürün kartları) ---------- */
+  function rozetle() {
+    var kartlar = document.querySelectorAll('.productItem');
+    for (var i = 0; i < kartlar.length; i++) {
+      var k = kartlar[i];
+      if (k.getAttribute('data-mv')) continue;
+      k.setAttribute('data-mv', '1');
+      var ad = (k.querySelector('.productName') || k).textContent || '';
+      if (ITHAL.test(ad)) {
+        var r = document.createElement('span');
+        r.className = 'mvRozet';
+        r.innerHTML = 'İTHAL<b>3 GÜN</b>İADE';
+        var resim = k.querySelector('.productImage') || k;
+        if (getComputedStyle(resim).position === 'static') resim.style.position = 'relative';
+        resim.appendChild(r);
+      }
+    }
+  }
+
+  /* ---------- 3) KATEGORİ ÜST BANNERI ---------- */
+  var KAT = {
+    'kat-elbise': ['/elbise', '/viskon-elbiseler'],
+    'kat-takim': ['/takim', '/pantolonlu-takim', '/etekli-takim'],
+    'kat-ust': ['/ust-giyim', '/gomlek', '/tunik', '/kazak', '/sweat'],
+    'kat-alt': ['/alt-giyim', '/jean', '/pantolon', '/etek'],
+    'kat-dis': ['/dis-giyim', '/ceket', '/kaban', '/yelek', '/kurk', '/hirka', '/kase', '/mont'],
+    'kat-indirim': ['/indirim'],
+    'kat-yeni': ['/tum-urunler', '/en-yeniler', '/tek-fiyat']
+  };
+  function katBanner() {
+    var ad = null;
+    for (var k in KAT) if (KAT[k].indexOf(yol) > -1) ad = k;
+    if (yol === '/arama' && /ithal/.test(ara)) ad = 'kat-ithal';
+    if (!ad || !IMG[ad] || document.querySelector('.mvKatBanner')) return;
+    var hedef = document.getElementById('ProductListMainContainer');
+    if (!hedef) return;
+    var d = document.createElement('div');
+    d.className = 'mvKatBanner';
+    d.innerHTML = '<picture><source media="(max-width:768px)" srcset="' + IMG[ad + '-mobil'] + '"><img src="' + IMG[ad] + '" alt=""></picture>';
+    hedef.parentNode.insertBefore(d, hedef);
+  }
+
+  /* ---------- 4) ÜRÜN DETAY: kargo + iade + WhatsApp ---------- */
+  function urunDetay() {
+    var satin = document.getElementById('divSatinAl');
+    if (!satin || document.querySelector('.mvBilgi')) return;
+    var adEl = document.querySelector('.ProductName h1, h1.ProductName, #ProductDetailMain h1, h1');
+    var ad = adEl ? adEl.textContent : document.title;
+    var ithal = ITHAL.test(ad);
+    var iade = ithal
+      ? '<b>İthal grup ürünüdür:</b> teslimattan itibaren <b>3 gün içinde iade veya değişim</b> yapabilirsiniz.'
+      : '<b>Bu üründe değişim hakkınız vardır.</b> Değişimlerde gidiş ve dönüş kargo ücreti müşteriye aittir.';
+    var d = document.createElement('div');
+    d.className = 'mvBilgi';
+    d.innerHTML = '<div class="mvKutular"><div><b>AYNI GÜN</b>KARGODA</div><div><b>3.500₺</b>ÜZERİ KARGO ÜCRETSİZ</div></div>'
+      + '<div class="mvSatir">🚚 Site siparişleri Yurtiçi Kargo ile · Kapıda ödeme: Aras, Sürat ve PTT Kargo</div>'
+      + '<div class="mvIade">' + iade + '</div>'
+      + '<div class="mvAyniGun"><strong>AYNI<br>GÜN</strong><span><b>Siparişiniz aynı gün kargoda.</b><br>Özenle paketlenip bekletilmeden yola çıkar.</span></div>'
+      + '<a class="mvWa" target="_blank" rel="noopener" href="https://wa.me/905520825378?text=' + encodeURIComponent('Merhaba, ' + ad.trim() + ' hakkında bilgi almak istiyorum.') + '">💬 Beden / kumaş sorunuz mu var? WhatsApp’tan sorun</a>';
+    satin.parentNode.insertBefore(d, satin.nextSibling);
+  }
+
+  function hepsi() { try { rozetle(); } catch (e) {} try { katBanner(); } catch (e) {} try { urunDetay(); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hepsi); else hepsi();
+  setTimeout(hepsi, 1200);
+  setTimeout(hepsi, 3500);
+  try { new MutationObserver(function () { rozetle(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();
