@@ -33,7 +33,7 @@ window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77451/uploads/sayfatasa
     /* kategori bannerı */
     + '.mvKatBanner{margin:0 0 20px}.mvKatBanner img{width:100%;display:block}'
     /* ürün detay kutuları */
-    + '.mvBilgi{margin:16px 0;font-family:Roboto,Arial,sans-serif}'
+    + '.mvBilgi{margin:16px 0;font-family:Roboto,Arial,sans-serif;width:100%;flex:0 0 100%;max-width:100%;clear:both;box-sizing:border-box}'
     + '.mvKutular{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}'
     + '.mvKutular div{border:1px dashed ' + BORDO + ';padding:12px;text-align:center;font-size:11px;letter-spacing:.08em;color:#333}'
     + '.mvKutular b{display:block;font-size:15px;color:' + BORDO + ';letter-spacing:.04em}'
