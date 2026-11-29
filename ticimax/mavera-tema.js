@@ -4,7 +4,12 @@ window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77451/uploads/sayfatasa
    ÖNİZLEME: window.MV_CANLI false iken yalnızca localStorage 'mvTema'='1' olan tarayıcıda çalışır. */
 (function () {
   var CANLI = window.MV_CANLI === true;
-  try { if (!CANLI && localStorage.getItem('mvTema') !== '1') return; } catch (e) { if (!CANLI) return; }
+  try {
+    var q = location.search;
+    if (/[?&]mvonizle=1/.test(q)) localStorage.setItem('mvTema', '1');
+    if (/[?&]mvonizle=0/.test(q)) localStorage.removeItem('mvTema');
+    if (!CANLI && localStorage.getItem('mvTema') !== '1') return;
+  } catch (e) { if (!CANLI) return; }
 
   var IMG = window.MV_IMG || {};
   var BORDO = '#6B1E2C';
@@ -116,7 +121,49 @@ window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77451/uploads/sayfatasa
     satin.parentNode.insertBefore(d, satin.nextSibling);
   }
 
-  function hepsi() { try { rozetle(); } catch (e) {} try { katBanner(); } catch (e) {} try { urunDetay(); } catch (e) {} }
+  /* ---------- 5) ÖNİZLEME: ana sayfada pasif 'MAVERA YENI' (ID 3) tasarımını göster (sadece yönetici oturumu) ---------- */
+  function anasayfaOnizle() {
+    if (CANLI || yol !== '/' || window.__mvAna) return;
+    var hol = document.getElementById('mainHolder_divDesign');
+    if (!hol) return;
+    window.__mvAna = 1;
+    var f = document.createElement('iframe');
+    f.style.display = 'none';
+    f.src = '/Admin/SayfaTasarim/SayfaTasarla.aspx?ID=3';
+    f.onload = function () {
+      setTimeout(function () {
+        try {
+          f.contentWindow.Admin_SayfaTasarim_SayfaTasarla.Select(3, function (res) {
+            if (!res.value || !res.value.IcerikHtml) return;
+            hol.innerHTML = res.value.IcerikHtml;
+            var c = document.createElement('style');
+            c.textContent = '@media(min-width:769px){#mainHolder_divDesign .hide-desktop{display:none!important}}@media(max-width:768px){#mainHolder_divDesign .hide-mobile{display:none!important}}';
+            document.head.appendChild(c);
+            var $ = window.jQuery;
+            if ($ && $.fn.owlCarousel) {
+              $('#mainHolder_divDesign .anasayfa_tek_slider').each(function () {
+                $(this).find('img.owl-lazy').each(function () { this.src = this.getAttribute('data-src'); });
+                $(this).owlCarousel({ items: 1, loop: true, autoplay: true, autoplayTimeout: 5000, nav: true, dots: true });
+              });
+              $('#mainHolder_divDesign .jCarouselLite ul.ulUrunSlider').each(function () {
+                var ul = $(this); ul.addClass('owl-carousel owl-theme');
+                ul.find('img[data-original]').each(function () { this.src = this.getAttribute('data-original'); });
+                ul.owlCarousel({ margin: 16, nav: true, dots: false, responsive: { 0: { items: 2, margin: 10 }, 769: { items: 3 }, 1100: { items: 4 } } });
+              });
+            }
+            var etk = document.createElement('div');
+            etk.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;background:#6B1E2C;color:#fff;font:600 12px Roboto,Arial;padding:8px 12px;border-radius:4px';
+            etk.textContent = 'ÖNİZLEME — yeni tasarım (müşteriler görmüyor)';
+            document.body.appendChild(etk);
+            rozetle(); f.remove();
+          });
+        } catch (e) {}
+      }, 800);
+    };
+    document.body.appendChild(f);
+  }
+
+  function hepsi() { try { anasayfaOnizle(); } catch (e) {} try { rozetle(); } catch (e) {} try { katBanner(); } catch (e) {} try { urunDetay(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hepsi); else hepsi();
   setTimeout(hepsi, 1200);
   setTimeout(hepsi, 3500);
