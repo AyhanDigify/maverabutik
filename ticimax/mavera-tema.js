@@ -136,6 +136,7 @@ window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77451/uploads/sayfatasa
           f.contentWindow.Admin_SayfaTasarim_SayfaTasarla.Select(3, function (res) {
             if (!res.value || !res.value.IcerikHtml) return;
             hol.innerHTML = res.value.IcerikHtml;
+            var li = hol.querySelectorAll('img[data-original]'); for (var j = 0; j < li.length; j++) li[j].src = li[j].getAttribute('data-original');
             var c = document.createElement('style');
             c.textContent = '@media(min-width:769px){#mainHolder_divDesign .hide-desktop{display:none!important}}@media(max-width:768px){#mainHolder_divDesign .hide-mobile{display:none!important}}';
             document.head.appendChild(c);
