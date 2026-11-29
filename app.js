@@ -69,22 +69,24 @@ function anasayfa(){
     : `<div class="ykart yer-tutucu"><div class="yg"><img loading="lazy" src="${(yorumGorsel[(i/2)%yorumGorsel.length]||U[0]).imgs.slice(-1)[0]}" alt=""></div><div class="yt"><span>Müşterinin ürünle fotoğrafı + kısa yorumu (demo yer tutucu).</span><small>♥ WhatsApp mesajı</small></div></div>`;
   $('#app').innerHTML = `
   <section class="hero" id="hero">
-    <div class="hero-iz"><a href="#/k/tum-urunler"><picture><source media="(max-width:680px)" srcset="img/b2/hero-kargo-mobil.jpg?v=4"><img src="img/b2/hero-kargo.jpg?v=4" alt="3.500₺ ve üzeri ücretsiz kargo"></picture></a><a href="#/k/tum-urunler"><picture><source media="(max-width:680px)" srcset="img/b2/hero-indirim-mobil.jpg?v=4"><img src="img/b2/hero-indirim.jpg?v=4" alt="Tüm ürünlerde %15 indirim"></picture></a><a href="#/k/ithal"><picture><source media="(max-width:680px)" srcset="img/b2/hero-ithal-mobil.jpg?v=4"><img src="img/b2/hero-ithal.jpg?v=4" alt="İthal koleksiyon — 3 gün içinde iade ve değişim"></picture></a><a href="#/u/sonya-ikili-takim-bordo"><picture><source media="(max-width:680px)" srcset="img/b2/hero-takim-mobil.jpg?v=4"><img src="img/b2/hero-takim.jpg?v=4" alt="Sonya İkili Takım 4 renk 1.750₺"></picture></a></div>
+    <div class="hero-iz"><a href="#/k/tum-urunler"><picture><source media="(max-width:680px)" srcset="img/b3/hero-kargo-mobil.jpg?v=5"><img src="img/b3/hero-kargo.jpg?v=5" alt="3.500₺ ve üzeri ücretsiz kargo"></picture></a><a href="#/k/tum-urunler"><picture><source media="(max-width:680px)" srcset="img/b3/hero-indirim-mobil.jpg?v=5"><img src="img/b3/hero-indirim.jpg?v=5" alt="Tüm ürünlerde %15 indirim"></picture></a><a href="#/u/sude-ithal-elbise"><picture><source media="(max-width:680px)" srcset="img/b3/hero-ithal-mobil.jpg?v=5"><img src="img/b3/hero-ithal.jpg?v=5" alt="İthal seçki — 3 gün içinde iade ve değişim"></picture></a><a href="#/k/dis-giyim"><picture><source media="(max-width:680px)" srcset="img/b3/hero-kurk-mobil.jpg?v=5"><img src="img/b3/hero-kurk.jpg?v=5" alt="Kürk sezonu"></picture></a></div>
     <button class="hero-ok sol" data-hero="-1">${ok('sol')}</button><button class="hero-ok sag" data-hero="1">${ok('sag')}</button>
     <div class="hero-nok"><i class="on"></i><i></i><i></i><i></i></div>
   </section>
   ${SERIT}
   <section class="blok"><div class="kap">${blokBas('YENİ SEZON','Yeni Ürünler','#/k/en-yeniler')}${slider(yeni.map(kart).join(''))}</div></section>
-  <section class="kap"><a class="ara-banner" href="#/k/dis-giyim"><picture><source media="(max-width:680px)" srcset="img/b2/ara-dis-giyim-mobil.jpg?v=4"><img loading="lazy" src="img/b2/ara-dis-giyim.jpg?v=4" alt="Dış giyim seçkisi — 799₺den başlayan fiyatlar"></picture></a></section>
+  <section class="kap"><a class="ara-banner" href="#/k/dis-giyim"><picture><source media="(max-width:680px)" srcset="img/b3/ara-dis-giyim-mobil.jpg?v=5"><img loading="lazy" src="img/b3/ara-dis-giyim.jpg?v=5" alt="Dış giyim seçkisi — 799₺den başlayan fiyatlar"></picture></a></section>
   <section class="blok" style="padding-top:20px"><div class="kap">${blokBas('KOLEKSİYONLAR','Kategoriye Göre Keşfet')}
-    <div class="koleksiyon"><a class="kol" href="#/k/en-yeniler"><img loading="lazy" src="img/b2/kapak-yeni.jpg?v=4" alt="Yeni Sezon"></a><a class="kol" href="#/k/elbise"><img loading="lazy" src="img/b2/kapak-elbise.jpg?v=4" alt="Elbise"></a><a class="kol" href="#/k/takim"><img loading="lazy" src="img/b2/kapak-takim.jpg?v=4" alt="Takım"></a><a class="kol" href="#/k/dis-giyim"><img loading="lazy" src="img/b2/kapak-dis.jpg?v=4" alt="Dış Giyim"></a><a class="kol" href="#/k/ust-giyim"><img loading="lazy" src="img/b2/kapak-ust.jpg?v=4" alt="Üst Giyim"></a><a class="kol" href="#/k/ithal"><img loading="lazy" src="img/b2/kapak-ithal.jpg?v=4" alt="İthal"></a></div>
-    <div class="ikili"><a href="#/k/elbise"><img loading="lazy" src="img/b2/ikili-elbise.jpg?v=4" alt="Triko elbiseler"></a><a href="#/k/ust-giyim/tunik"><img loading="lazy" src="img/b2/ikili-tunik.jpg?v=4" alt="Desenli merserize tunik — dokuz renk"></a></div>
-    <a class="genis-banner" href="#/k/tum-urunler"><picture><source media="(max-width:680px)" srcset="img/b2/mavera-farki-mobil.jpg?v=4"><img loading="lazy" src="img/b2/mavera-farki.jpg?v=4" alt="Neden Mavera — aynı gün kargo, 3.500₺ üzeri ücretsiz kargo, ithal ürünlerde 3 gün iade, kapıda ödeme"></picture></a>
+    <div class="koleksiyon"><a class="kol" href="#/k/en-yeniler"><img loading="lazy" src="img/b3/kapak-yeni.jpg?v=5" alt="Yeni Sezon"></a><a class="kol" href="#/k/elbise"><img loading="lazy" src="img/b3/kapak-elbise.jpg?v=5" alt="Elbise"></a><a class="kol" href="#/k/takim"><img loading="lazy" src="img/b3/kapak-takim.jpg?v=5" alt="Takım"></a><a class="kol" href="#/k/dis-giyim"><img loading="lazy" src="img/b3/kapak-dis.jpg?v=5" alt="Dış Giyim"></a><a class="kol" href="#/k/ust-giyim"><img loading="lazy" src="img/b3/kapak-ust.jpg?v=5" alt="Üst Giyim"></a><a class="kol" href="#/k/ithal"><img loading="lazy" src="img/b3/kapak-ithal.jpg?v=5" alt="İthal"></a></div>
+    <div class="ikili"><a href="#/k/ithal"><img loading="lazy" src="img/b3/ikili-elbise.jpg?v=5" alt="İthal elbise seçkisi"></a><a href="#/k/takim"><img loading="lazy" src="img/b3/ikili-triko.jpg?v=5" alt="Triko takımlar"></a></div>
+    <a class="genis-banner" href="#/k/tum-urunler"><picture><source media="(max-width:680px)" srcset="img/b3/mavera-farki-mobil.jpg?v=5"><img loading="lazy" src="img/b3/mavera-farki.jpg?v=5" alt="Neden Mavera — aynı gün kargo, 3.500₺ üzeri ücretsiz kargo, ithal ürünlerde 3 gün iade, kapıda ödeme"></picture></a>
   </div></section>
   <section class="blok"><div class="kap">${blokBas('İTHAL GRUP · 3 GÜN İÇİNDE İADE & DEĞİŞİM','İthal Seçki','#/k/ithal')}${slider(ithal.map(kart).join(''))}</div></section>
   <section class="blok"><div class="kap">${blokBas('SİZDEN GELENLER ♥','Mavera’yla, sizden.','', 'Instagram ve WhatsApp’tan gelen mesajlarınız, isimler gizlenerek. Kaydırarak hepsini görün →')}
     <div class="demo-not">Demo notu: Bu bölüm Tuğçe’deki “Kolunuzdan, bize.” alanının karşılığıdır. Gerçek müşteri mesajları/fotoğrafları gelince doldurulacak — şu an yer tutucu.</div><br>
     ${slider([0,1,2,3,4,5,6,7].map(yorumKart).join(''),'yorumlar')}</div></section>
+  <section class="blok"><div class="kap">${blokBas('@BUTIKMAVERA.CO','Instagram’da Mavera','https://www.instagram.com/butikmavera.co')}
+    <div class="ig-izgara">${['leopar_1','kurk_krem_2','tasli_bordo_4','sude_2','kurk_bordo_2','triko_mor','pelus_lac','kurk_siyahbej_3','hirka_haki_2','fermuar_bordo','tasli_bordo_3','leopar_tam_2'].map(a=>`<a href="https://www.instagram.com/butikmavera.co" target="_blank" rel="noopener"><img loading="lazy" src="img/ig/${a}.jpg" alt="Mavera Butik Instagram"></a>`).join('')}</div></div></section>
   <section class="blok"><div class="kap">${blokBas('FIRSATLAR','İndirimdekiler','#/k/indirim')}${slider(indirim.map(kart).join(''))}</div></section>`;
   heroBaslat();
 }
@@ -95,6 +97,7 @@ function heroBaslat(){
   clearInterval(heroBaslat.t); heroBaslat.t=setInterval(()=>{if(document.body.contains(h))git(i+1);else clearInterval(heroBaslat.t)},5000);
 }
 
+const KATB={'tum-urunler':'kat-yeni','en-yeniler':'kat-yeni','tek-fiyat':'kat-yeni',elbise:'kat-elbise',takim:'kat-takim','ust-giyim':'kat-ust','alt-giyim':'kat-alt','dis-giyim':'kat-dis',ithal:'kat-ithal',indirim:'kat-indirim'};
 /* ---------- SAYFA: KATEGORİ ---------- */
 function kategori(s, alt){
   const k = katBul(s); if(!k){ return anasayfa(); }
@@ -109,6 +112,7 @@ function kategori(s, alt){
   if(sirala==='indirim') sirali.sort((a,b)=>yuzde(b)-yuzde(a));
   $('#app').innerHTML = `${SERIT}<div class="kap">
     <div class="kirinti"><a href="#/">Anasayfa</a> &nbsp;›&nbsp; <a href="#/k/${k.s}">${k.t}</a>${altAd?` &nbsp;›&nbsp; ${altAd[1]}`:''}</div>
+    ${KATB[s]?`<div class="kat-banner"><picture><source media="(max-width:680px)" srcset="img/b3/${KATB[s]}-mobil.jpg?v=5"><img src="img/b3/${KATB[s]}.jpg?v=5" alt="${k.t}"></picture></div>`:''}
     <div class="kat-bas"><h1>${altAd?altAd[1]:k.t}</h1><span>${liste.length} ürün</span></div>
     ${s==='ithal'?`<div class="iade-kutu" style="margin:0 0 18px"><b>İthal gruplarımızda iade vardır:</b> teslimattan itibaren 3 gün içinde iade veya değişim yapabilirsiniz.</div>`:''}
     ${altlar.length?`<div class="cipler"><a class="cip ${!alt?'on':''}" href="#/k/${k.s}">Tümü</a>${altlar.map(([a,t])=>`<a class="cip ${alt===a?'on':''}" href="#/k/${k.s}/${a}">${t}</a>`).join('')}</div>`:''}
@@ -128,7 +132,7 @@ function urun(id){
   const benzer = U.filter(x=>x.cat===u.cat && x.b!==u.b).slice(0,12);
   const iadeMetni = u.ithal
     ? `<b>İthal grup ürünüdür:</b> teslimattan itibaren <b>3 gün içinde iade veya değişim</b> yapabilirsiniz.`
-    : `<b>Bu üründe iade yoktur, değişim yapılabilir.</b> Değişimlerde gidiş ve dönüş kargo ücreti müşteriye aittir.`;
+    : `<b>Bu üründe değişim hakkınız vardır.</b> Değişimlerde gidiş ve dönüş kargo ücreti müşteriye aittir.`;
   $('#app').innerHTML = `<div class="kap">
     <div class="kirinti"><a href="#/">Anasayfa</a>${k?` &nbsp;›&nbsp; <a href="#/k/${k.s}">${k.t}</a>`:''}${altAd?` &nbsp;›&nbsp; <a href="#/k/${k.s}/${altAd[0]}">${altAd[1]}</a>`:''}</div>
     <div class="detay">
@@ -152,7 +156,7 @@ function urun(id){
         <div class="akordiyon">
           <details open><summary>Ürün Açıklaması</summary><div class="ic">${esc(u.n)}${u.beden.length?` · Beden seçenekleri: ${u.beden.map(esc).join(', ')}`:''}.<br><span style="color:#999">Ürün açıklaması canlıda Ticimax ürün kartından otomatik gelir.</span></div></details>
           <details><summary>Kargo & Teslimat</summary><div class="ic">• 3.500₺ ve üzeri alışverişlerde kargo ücretsizdir.<br>• Siparişler aynı gün kargoya verilir.<br>• Sitedeki alışverişlerin kargosu Yurtiçi Kargo ile gönderilir.<br>• Kapıda ödemeli siparişler Aras Kargo, Sürat Kargo ve PTT Kargo ile gönderilir.</div></details>
-          <details><summary>İade & Değişim</summary><div class="ic">• <b>İthal gruplarımızda iade vardır:</b> 3 gün içinde iade veya değişim yapabilirsiniz.<br>• <b>Normal gruplarda iade yoktur</b>, yalnızca değişim yapılabilir.<br>• Değişimlerde kargo ücretleri gidiş ve dönüş olarak müşteriye yansıtılır.</div></details>
+          <details><summary>İade & Değişim</summary><div class="ic">• <b>İthal gruplarımızda iade vardır:</b> 3 gün içinde iade veya değişim yapabilirsiniz.<br>• Diğer ürünlerimizde <b>değişim</b> yapabilirsiniz.<br>• Değişimlerde kargo ücretleri gidiş ve dönüş olarak müşteriye yansıtılır.</div></details>
         </div>
       </div>
     </div>
@@ -174,7 +178,7 @@ const SSS = [
     ['Hangi kargo firmasıyla gönderiyorsunuz?','Sitedeki alışverişlerin kargosu Yurtiçi Kargo ile gönderilir. Kapıda ödemeli siparişler Aras Kargo, Sürat Kargo ve PTT Kargo ile gönderilir.'],
   ]],
   ['İADE & DEĞİŞİM',[
-    ['İade yapabilir miyim?','İthal gruplarımızda iade vardır: teslimattan itibaren 3 gün içinde iade veya değişim yapabilirsiniz. Normal gruplarda iade yoktur, yalnızca değişim yapılabilir.'],
+    ['İade yapabilir miyim?','İthal gruplarımızda iade vardır: teslimattan itibaren 3 gün içinde iade veya değişim yapabilirsiniz. Diğer ürünlerimizde değişim yapabilirsiniz.'],
     ['Değişimde kargo ücretini kim öder?','Değişimlerde kargo ücretleri gidiş ve dönüş olarak müşteriye yansıtılır.'],
     ['Ürünün ithal grupta olduğunu nasıl anlarım?','İthal grup ürünlerinde “İTHAL · 3 GÜN İADE” rozeti bulunur; ayrıca menüdeki “İthal Seçki” sayfasında tümünü görebilirsiniz.'],
   ]],
