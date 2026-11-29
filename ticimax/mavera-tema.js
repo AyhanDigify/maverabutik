@@ -25,7 +25,7 @@ window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77451/uploads/sayfatasa
     + '.productItem .discountPrice,.productItem .discountPrice span{font-weight:700!important;color:#151212!important}'
     + '.productItem .regularPrice{color:#8a8a8a!important}'
     + '.productItem{position:relative}'
-    + '.mvRozet{position:absolute;left:8px;top:8px;z-index:3;width:58px;height:58px;border-radius:50%;background:' + BORDO + ';color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-weight:700;letter-spacing:.06em;line-height:1.1;text-align:center;pointer-events:none}'
+    + '.mvRozet{position:absolute;left:8px;bottom:8px;z-index:3;width:58px;height:58px;border-radius:50%;background:' + BORDO + ';color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-weight:700;letter-spacing:.06em;line-height:1.1;text-align:center;pointer-events:none}'
     + '.mvRozet b{font-size:13px;font-weight:900}'
     /* sepete ekle butonu */
     + '.productItem .btnAddToCart,.productItem .addToCart{border:1px solid ' + BORDO + '!important;color:' + BORDO + '!important;background:#fff!important;border-radius:0!important;letter-spacing:.1em}'
@@ -52,7 +52,7 @@ window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77451/uploads/sayfatasa
 
   var yol = location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
   var ara = (location.search || '').toLowerCase();
-  var ITHAL = /i̇thal|ithal/i;
+  var ITHAL = /[İIiı]\u0307?thal/;
 
   /* ---------- 2) İTHAL ROZETİ (ürün kartları) ---------- */
   function rozetle() {
