@@ -339,3 +339,5 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .ig-izgara a{display:block;aspect-ratio:1;overflow:hidden}.ig-izgara img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .ig-izgara a:hover img{transform:scale(1.05)}
 @media(max-width:680px){.ig-izgara{grid-template-columns:repeat(3,1fr);gap:4px}}
+
+.ftr-imza{text-align:center;padding:12px 16px;font-size:12px;letter-spacing:.04em;color:#a59c97;border-top:1px solid rgba(255,255,255,.08)}.ftr-imza a{color:#fff;font-weight:700}
