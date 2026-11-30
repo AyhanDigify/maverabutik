@@ -206,7 +206,7 @@ window.MV_CANLI=true;window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77
       + '<div class="mvSos"><a href="https://www.instagram.com/butikmavera.co" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>'
       + '<a href="https://wa.me/905520825378" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a></div></div>'
       + '<div class="mvFKol"><h4>Kurumsal</h4><a href="/hakkimizda">Hakkımızda</a><a href="/magazamiz">Mağazamız</a><a href="/bize-ulasin">Bize Ulaşın</a><a href="/kvkk">KVKK</a></div>'
-      + '<div class="mvFKol"><h4>Müşteri İlişkileri</h4><a href="/iptal-iade-degisim-kosullari">İptal, İade &amp; Değişim</a><a href="/odeme-teslimat-kargo">Ödeme, Teslimat &amp; Kargo</a><a href="/mesafeli-satis-sozlesmesi">Mesafeli Satış Sözleşmesi</a><a href="/gizlilik-politikasi">Gizlilik Politikası</a></div>'
+      + '<div class="mvFKol"><h4>Müşteri İlişkileri</h4><a href="/iade-degisim">İptal, İade &amp; Değişim</a><a href="/odeme-teslimat-kargo">Ödeme, Teslimat &amp; Kargo</a><a href="/mesafeli-satis-sozlesmesi">Mesafeli Satış Sözleşmesi</a><a href="/gizlilik-politikasi">Gizlilik Politikası</a></div>'
       + '<div class="mvFKol"><h4>Yardım</h4><a href="/kargo-takip">Kargo Takip</a><a href="/musteri-hizmetleri">Müşteri Hizmetleri</a><a href="/uye-ol">Üyelik</a><a href="/sepetim">Sepetim</a></div>'
       + '<div class="mvIlet"><h4>Bize Ulaşın</h4><p>WhatsApp: <a href="https://wa.me/905520825378" target="_blank" rel="noopener">0552 082 53 78</a></p><p>Instagram: <a href="https://www.instagram.com/butikmavera.co" target="_blank" rel="noopener">@butikmavera.co</a></p><p>Aynı gün kargo · Kapıda ödeme</p></div>'
       + '</div>'
@@ -262,7 +262,7 @@ window.MV_CANLI=true;window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77
     ['İade ve değişim yapabilir miyim?', '<b>İthal gruplarda</b> teslimattan itibaren 3 gün içinde iade veya değişim yapabilirsiniz. <b>Diğer ürünlerde</b> değişim hakkınız vardır.'],
     ['Kapıda ödeme var mı?', 'Evet, kapıda ödeme seçeneği ile sipariş verebilirsiniz.'],
     ['Beden seçiminde kararsız kaldım, nasıl yardım alabilirim?', 'Ürün sayfasındaki WhatsApp düğmesinden ya da <a href="https://wa.me/905520825378" target="_blank" rel="noopener">0552 082 53 78</a> numarasından bize yazın; ölçü ve kumaş bilgisi verelim.'],
-    ['Siparişimi nasıl takip ederim?', 'Kargoya verilen siparişinizin takip numarası size iletilir; <a href="/siparis-takip">Sipariş Takip</a> sayfasından ya da kargo firmasının sitesinden sorgulayabilirsiniz.']
+    ['Siparişimi nasıl takip ederim?', 'Kargoya verilen siparişinizin takip numarası size iletilir; <a href="/kargo-takip">Kargo Takip</a> sayfasından ya da kargo firmasının sitesinden sorgulayabilirsiniz.']
   ];
   function onerKart(it) {
     return '<a href="' + it.u + '"><div class="mvOI"><img loading="lazy" src="' + it.r + '" alt=""></div><div class="mvOA">' + it.a + '</div><div class="mvOF">' + it.f + (it.e ? '<s>' + it.e + '</s>' : '') + '</div><span class="mvOB">İNCELE</span></a>';
