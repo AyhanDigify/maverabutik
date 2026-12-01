@@ -118,7 +118,7 @@ window.MV_CANLI=true;window.MV_IMG={"kat-yeni": "https://static.ticimax.cloud/77
   function katBanner() {
     var ad = null;
     for (var k in KAT) if (KAT[k].indexOf(yol) > -1) ad = k;
-    if (yol === '/arama' && /ithal/.test(ara)) ad = 'kat-ithal';
+    if ((yol === '/arama' && /ithal/.test(ara)) || yol === '/ithal-secki') ad = 'kat-ithal';
     if (!ad || !IMG[ad] || document.querySelector('.mvKatBanner')) return;
     var hedef = document.getElementById('ProductListMainContainer');
     if (!hedef) return;

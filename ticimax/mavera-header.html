@@ -27,7 +27,7 @@
   var K={'kat-elbise':['/elbise','/viskon-elbiseler'],'kat-takim':['/takim','/pantolonlu-takim','/etekli-takim'],'kat-ust':['/ust-giyim','/gomlek','/tunik','/kazak','/sweat'],'kat-alt':['/alt-giyim','/jean','/pantolon','/etek'],'kat-dis':['/dis-giyim','/ceket','/kaban','/yelek','/kurk','/hirka','/kase','/mont'],'kat-indirim':['/indirim'],'kat-yeni':['/tum-urunler','/en-yeniler'],'kat-son':['/tek-fiyat','/son-kalanlar'],'kat-cok':['/cok-satanlar']};
   var y=location.pathname.replace(/\/+$/,'').toLowerCase(), ad=null;
   for(var k in K) if(K[k].indexOf(y)>-1) ad=k;
-  if(y==='/arama' && /ithal/i.test(location.search)) ad='kat-ithal';
+  if((y==='/arama' && /ithal/i.test(location.search))||y==='/ithal-secki') ad='kat-ithal';
   if(!ad) return;
   var c=function(u,w){return u.replace('https://static.ticimax.cloud/','https://static.ticimax.cloud/cdn-cgi/image/width='+w+',quality=82/');};
   var l=document.createElement('link'); l.rel='preload'; l.as='image'; l.href=c(I[ad],1600); l.media='(min-width:769px)'; document.head.appendChild(l);
